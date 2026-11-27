@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURAT ADVENTURE: Misi Wira Solehah</title>
+<style>
+:root{--ink:#2d3f5c;--card:#fffffff0;--edge:#c9b8ec;--btn:#8b6fd6;--btn2:#6c52b5;--opt:#eef3ff;--optb:#b6c5ee;--optc:#22305a;--good:#c4f0d0;--bad:#f6c9c0;--sun:#fff1b3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ecebfa;--card:#2c2a4af0;--edge:#5a4b8f;--opt:#3d3b69;--optb:#262447;--optc:#ecebfa;--good:#2f6b46;--bad:#7a4034;--sun:#6b6330}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#cfe6f7;color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif;touch-action:manipulation}
+@media (prefers-color-scheme:dark){html,body{background:#1d2140}}
+main{max-width:820px;margin:0 auto;padding:8px}
+h1{font-size:1.1rem;text-align:center;margin:2px 0 6px}
+.hud{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:6px 10px;margin-bottom:6px;border-bottom:4px solid var(--edge);font-weight:800;font-size:.9rem}
+#wrap{position:relative;border-radius:18px;overflow:hidden;border-bottom:6px solid var(--edge)}
+canvas{display:block;width:100%;height:auto;background:#bfe6f7}
+#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:var(--card);padding:6px 14px;border-radius:14px;font-weight:800;font-size:.85rem;display:none;max-width:90%;text-align:center}
+.pad{display:flex;justify-content:space-between;gap:8px;margin-top:8px;user-select:none}
+.pad div{display:flex;gap:8px}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 18px;color:#fff;background:var(--btn);border-bottom:5px solid var(--btn2);cursor:pointer;font-size:1rem}
+button:active,button.on{transform:translateY(3px);border-bottom-width:2px}
+.pb{min-width:84px;touch-action:none;padding:16px 12px}.pj{background:#f59a3b;border-bottom-color:#d97d1f}.pi{background:#3fb98f;border-bottom-color:#2d9272}
+.ib{padding:4px 9px;font-size:1rem;background:#5aa9d8;border-bottom-color:#3d89b8}.ib.off{opacity:.45}
+.ov{position:fixed;inset:0;background:#1d2140b0;z-index:20;display:none;align-items:center;justify-content:center;padding:12px}.ov.show{display:flex}
+.box{background:var(--card);border-radius:24px;border-bottom:8px solid var(--edge);padding:16px;max-width:540px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+.heroes{display:flex;gap:12px;justify-content:center;margin:10px 0}
+.hero{background:var(--opt);color:var(--optc);border-bottom-color:var(--optb);padding:8px}.hero.sel{outline:4px solid #f5c542}
+.hero canvas{width:80px;height:100px;background:none}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;background:var(--opt);color:var(--optc);border-bottom-color:var(--optb)}
+.opt.wrong{background:var(--bad);color:#4a1a12}.opt.right{background:var(--good);color:#14391f}
+.qt{font-weight:800;text-align:left;font-size:1.05rem}#fb{font-weight:700;margin-top:8px;text-align:left}
+.bubble{background:var(--sun);border-radius:16px;padding:12px;font-weight:700;margin:8px 0;text-align:left}
+.big{font-size:1.4rem;font-weight:800}
+.st{position:fixed;font-size:26px;pointer-events:none;z-index:30;animation:fl 1.2s ease-out forwards}@keyframes fl{to{transform:translateY(-130px) scale(1.5);opacity:0}}
+</style></head><body>
+<main>
+<h1>🌟 AURAT ADVENTURE: MISI WIRA SOLEHAH</h1>
+<div class="hud"><span id="hl">Peringkat 1</span><span>🏅 <span id="sc">0</span> mata</span><span>⭐ <span id="stc">0</span></span><span>📦 <span id="qc">0/3</span></span><span id="kyh"></span><span><button class="ib" id="bS">🔊</button> <button class="ib" id="bM">🎵</button></span></div>
+<div id="wrap"><canvas id="cv" width="800" height="400"></canvas><div id="toast"></div></div>
+<div class="pad"><div><button class="pb" id="bL">◀ KIRI</button><button class="pb" id="bR">KANAN ▶</button></div><div><button class="pb pi" id="bI">📦 INTERAKSI</button><button class="pb pj" id="bJ">⤒ LOMPAT</button></div></div>
+</main>
+
+<div class="ov show" id="menu"><div class="box"><div class="big">🌟 Misi Wira Solehah</div><p>Lompat, kumpul bintang dan buka peti soalan tentang <b>Jom Tutup Aurat</b>. Selesaikan 3 peringkat untuk menjadi Wira Solehah!</p>
+<b>Pilih watak:</b><div class="heroes"><button class="hero sel" id="h0"><canvas width="80" height="100"></canvas><br>Aina</button><button class="hero" id="h1"><canvas width="80" height="100"></canvas><br>Aiman</button></div>
+<p style="font-size:.85rem">Papan kekunci: ← → bergerak, Ruang/↑ lompat, E interaksi. Atau guna butang di bawah skrin.</p><button id="go">▶ MULA</button></div></div>
+<div class="ov" id="quiz"><div class="box"><div class="qt" id="qt"></div><div id="opts"></div><div id="fb"></div><button id="nx" style="display:none;margin-top:8px">Teruskan ➜</button></div></div>
+<div class="ov" id="lvl"><div class="box"><div class="big" id="lt"></div><div style="font-size:60px" id="li">🏅</div><p id="ld"></p><button id="ln">Peringkat Seterusnya ➜</button></div></div>
+<div class="ov" id="win"><div class="box"><canvas id="wc" width="300" height="110" style="width:300px;height:110px;background:none"></canvas><div class="big">👑 Lencana Wira Solehah 👑</div>
+<div class="bubble">“TAHNIAH, WIRA SOLEHAH! Kamu berjaya menamatkan semua cabaran Aurat Adventure! Kamu telah menunjukkan kefahaman yang hebat tentang kepentingan menjaga aurat. Teruskan mengamalkan ilmu ini dalam kehidupan seharian!”</div>
+<p class="big">Markah keseluruhan: <span id="fs">0</span><br>⭐ Bintang: <span id="fst">0</span></p><button id="again">🔄 MAIN SEMULA</button> <button id="back" style="background:#5aa9d8;border-bottom-color:#3d89b8">🏠 KEMBALI KE MENU UTAMA</button></div></div>
+
+<script>
+const Q=[
+["Hana mempunyai dua helai pakaian. Pakaian pertama longgar tetapi jarang, manakala pakaian kedua tidak jarang tetapi terlalu ketat. Apakah tindakan paling tepat?",["Memilih pakaian pertama","Memilih pakaian kedua","Memilih pakaian lain yang longgar dan tidak jarang","Memakai kedua-duanya secara bergilir"],2,"Pakaian yang menutup aurat mestilah longgar DAN tidak jarang. Kedua-dua ciri ini perlu dipenuhi."],
+["Seorang murid berpendapat bahawa menjaga aurat hanya penting ketika berada di luar rumah. Apakah penjelasan paling tepat?",["Menjaga aurat hanya berkaitan dengan pakaian sekolah","Kewajipan menjaga aurat bergantung pada tempat sahaja","Penjagaan aurat perlu mengikut batas aurat dan keadaan kehadiran mahram atau bukan mahram","Menjaga aurat hanya diperlukan ketika menghadiri majlis rasmi"],2,"Aurat dijaga mengikut batasnya dan siapa yang hadir, iaitu mahram atau bukan mahram, bukan mengikut tempat semata-mata."],
+["Rakan Aina meminta pendapat tentang pakaian yang cantik tetapi menampakkan bentuk tubuh badan. Apakah nasihat paling sesuai?",["Kecantikan pakaian lebih penting","Pilih pakaian yang memenuhi ciri menutup aurat, bukan berdasarkan kecantikan sahaja","Pakai sahaja kerana mengikut fesyen","Elakkan membeli semua pakaian berwarna cerah"],1,"Ciri menutup aurat mesti didahulukan. Pakaian cantik pun boleh dipilih selagi menutup aurat."],
+["Mengapakah menjaga aurat dianggap sebagai salah satu cara memelihara maruah diri?",["Kerana seseorang akan mendapat banyak pujian","Kerana seseorang dapat mengikut trend semasa","Kerana seseorang mematuhi batas yang ditetapkan oleh agama","Kerana seseorang dapat kelihatan lebih menarik"],2,"Maruah terpelihara apabila kita mematuhi batas yang ditetapkan oleh agama."],
+["Aiman melihat seorang rakan menegur murid lain tentang pakaian dengan cara menghina. Apakah tindakan yang lebih menepati akhlak Islam?",["Membiarkan penghinaan tersebut","Menyertai teguran dengan kata-kata kasar","Menasihati dengan hikmah dan bahasa yang sopan","Menyebarkan perkara tersebut kepada murid lain"],2,"Islam mengajar kita menegur dengan hikmah dan bahasa yang sopan, bukan menghina."],
+["Seorang murid berkata, “Saya menjaga aurat hanya apabila guru melihat saya.” Apakah perkara yang perlu difahami oleh murid tersebut?",["Menjaga aurat hanya untuk mematuhi peraturan sekolah","Menjaga aurat merupakan tanggungjawab sebagai seorang Muslim, bukan semata-mata kerana pemerhatian manusia","Menjaga aurat bergantung pada pujian orang lain","Menjaga aurat hanya perlu dilakukan ketika belajar Pendidikan Islam"],1,"Menjaga aurat ialah tanggungjawab seorang Muslim kerana Allah, bukan kerana diperhatikan manusia."],
+["Dalam satu majlis keluarga, terdapat saudara lelaki yang bukan mahram. Apakah prinsip yang perlu digunakan oleh seorang Muslimah dalam memilih pakaian?",["Memakai pakaian yang paling menarik perhatian","Memakai pakaian yang sesuai dengan fesyen majlis sahaja","Memastikan pakaian memenuhi tuntutan menutup aurat di hadapan bukan mahram","Memakai pakaian yang sama seperti ahli keluarga lain tanpa pertimbangan"],2,"Di hadapan bukan mahram, pakaian mestilah memenuhi tuntutan menutup aurat."],
+["Mengapakah seseorang perlu memahami ciri pakaian yang menutup aurat dan bukannya hanya mengetahui maksud aurat?",["Supaya dapat membeli pakaian yang mahal","Supaya dapat memilih pakaian yang benar-benar memenuhi tuntutan menutup aurat","Supaya dapat mengikut semua fesyen","Supaya dapat membezakan pakaian mengikut jenama"],1,"Dengan memahami ciri pakaian, kita dapat memilih pakaian yang benar-benar menutup aurat."],
+["Aina mendapati rakannya kurang memahami kepentingan menutup aurat. Apakah tindakan terbaik yang boleh dilakukan oleh Aina?",["Menghukum rakannya","Menjauhkan diri daripada rakannya","Berkongsi ilmu dan memberikan nasihat secara berhikmah","Memalukan rakannya di hadapan kelas"],2,"Berkongsi ilmu dan menasihati dengan berhikmah ialah cara terbaik membantu rakan."],
+["Selepas mempelajari tajuk Jom Tutup Aurat, apakah bukti terbaik bahawa seseorang murid telah menghayati pembelajaran tersebut?",["Dapat menghafal semua nota tanpa mengamalkannya","Dapat menjawab kuiz sahaja","Memahami tuntutan menjaga aurat dan mengamalkannya secara konsisten","Mengetahui jenis pakaian yang sedang popular"],2,"Penghayatan sebenar ialah memahami dan mengamalkannya secara konsisten."]];
+const G=320,LV=[
+{n:"HUTAN ILMU",W:2400,seg:[[0,600],[690,1300],[1390,2400]],rock:[[400,36],[1000,40],[1700,36]],spk:[900,1900],star:[[650,230],[1000,240],[1345,230],[1850,260],[2150,260]],ch:[[300,0],[1150,1],[2000,3]],door:2300,needStar:3,th:0,bd:["🌳","Lencana Pencari Ilmu"]},
+{n:"JAMBATAN CABARAN",W:2600,seg:[[0,500],[590,1000],[1090,1500],[1590,2000],[2090,2600]],rock:[[750,36],[1300,40],[1800,36]],spk:[400,1150,2300],star:[[545,230],[1045,230],[1545,230],[2045,230]],ch:[[250,4],[1250,2],[2200,8]],key:[1650,285],door:2500,th:1,bd:["🌉","Lencana Perentas Jambatan"]},
+{n:"ISTANA WIRA SOLEHAH",W:2800,seg:[[0,450],[540,950],[1040,1500],[1590,2000],[2090,2400],[2490,2800]],rock:[[700,36],[1250,40],[1800,36],[2200,40]],spk:[350,1150,1900,2120],star:[[495,230],[995,230],[1545,230],[2045,230]],ch:[[200,5],[850,6],[1700,7],[2330,9]],door:2700,th:2,bd:["🏰","Lencana Wira Solehah"]}];
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d');
+/* ---- bunyi ---- */
+let AC,sfx=true,mus=true,run=false;
+const ac=()=>{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume();return AC};
+function tone(f,d,ty='sine',v=.15,t0=0,f2,m){if(m?!mus:!sfx)return;const a=ac(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const sJump=()=>tone(300,.18,'square',.07,0,700),sStar=()=>{tone(1175,.1,'triangle',.15);tone(1568,.2,'triangle',.15,.08)},sOk=()=>[523,659,784,1047].forEach((n,i)=>tone(n,.2,'triangle',.18,i*.09)),sBad=()=>{tone(240,.3,'sawtooth',.12,0,110);tone(190,.3,'square',.07,.2,80)},sDie=()=>tone(500,.5,'sawtooth',.1,0,80),sDoor=()=>[392,523,659,784,1047].forEach((n,i)=>tone(n,.25,'square',.08,i*.1)),sWin=()=>[523,523,659,784,659,784,1047,1047,1319].forEach((n,i)=>tone(n,.28,'triangle',.2,i*.15)),sClk=()=>tone(660,.06,'square',.05);
+const M=[392,494,587,494,440,523,659,523,392,494,587,784,659,587,494,440];let mi=0;
+setInterval(()=>{if(run&&mus){tone(M[mi%16],.35,'triangle',.04,0,0,1);if(mi%4==0)tone(M[mi%16]/2,.5,'sine',.05,0,0,1);mi++}},340);
+/* ---- watak ---- */
+function ell(x,y,rx,ry){c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill()}
+function chr(cx,x,y,who,face,t,air,mv){const k=mv&&!air?Math.sin(t*.3):0;cx.save();cx.translate(x+14,y+22+(air?0:Math.abs(k)*-1.5));cx.scale(face,1);const e=(a,b,rx,ry)=>{cx.beginPath();cx.ellipse(a,b,rx,ry,0,0,7);cx.fill()};
+cx.fillStyle='#7a5a3a';e(-6+k*5,21,7,4);e(6-k*5,21,7,4);
+if(!who){cx.fillStyle='#8fd9b6';cx.beginPath();cx.moveTo(-11,2);cx.lineTo(11,2);cx.lineTo(15,20);cx.lineTo(-15,20);cx.fill();cx.fillStyle='#b8ead6';e(0,-9,16,16);cx.fillStyle='#8fd9b6';cx.fillRect(-14,-2,28,6);cx.fillStyle='#ffe0c2';e(3,-9,10,11)}
+else{cx.fillStyle='#7fbde8';cx.fillRect(-12,-2,24,22);cx.fillStyle='#ffe0c2';e(0,-10,12,12);cx.fillStyle='#222';cx.fillRect(-11,-27,22,11);cx.fillStyle='#7fbde8';e(0,2,6,3)}
+cx.fillStyle='#333';e(6,-9,1.8,2.2);cx.strokeStyle='#c0575a';cx.lineWidth=1.5;cx.beginPath();cx.arc(5,-4,3,.2,2.9);cx.stroke();cx.restore()}
+let who=0;document.querySelectorAll('.hero').forEach((b,i)=>{chr(b.firstChild.getContext('2d'),26,30,i,1,0,0,0);b.onclick=()=>{who=i;sClk();document.querySelectorAll('.hero').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}});
+/* ---- keadaan ---- */
+let L,li=0,P,S,sc=0,stT=0,lvS=0,cam=0,T=0,paused=true,inp={l:0,r:0,j:0,i:0},stars,chs,key,hasKey,toastT=0,cp=60,open=false;
+function load(i){li=i;L=LV[i];S=[];L.seg.forEach(s=>S.push({x:s[0],y:G,w:s[1]-s[0],h:80}));L.rock.forEach(r=>S.push({x:r[0],y:G-r[1],w:36,h:r[1]}));
+stars=L.star.map(s=>({x:s[0],y:s[1],on:1}));chs=L.ch.map(s=>({x:s[0],q:s[1],done:0}));key=L.key?{x:L.key[0],y:L.key[1],on:1}:null;hasKey=!L.key;lvS=0;cp=60;
+P={x:60,y:G-44,w:26,h:44,vx:0,vy:0,f:1,g:0};hud();paused=false}
+function hud(){$('hl').textContent='Peringkat '+(li+1)+': '+L.n;$('sc').textContent=sc;$('stc').textContent=stT+(L.needStar?' (perlu '+L.needStar+')':'');$('qc').textContent=chs.filter(x=>x.done).length+'/'+chs.length;$('kyh').textContent=L.key?(hasKey?'🗝️ Kunci ✔':'🗝️ Cari kunci'):''}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';toastT=140}
+function ready(){return chs.every(x=>x.done)&&hasKey&&lvS>=(L.needStar||0)}
+function die(){sDie();P.x=cp;P.y=G-44;P.vx=P.vy=0;toast('Alamak! Cuba lagi 💪')}
+const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+function upd(){T++;if(toastT>0&&--toastT==0)$('toast').style.display='none';if(paused)return;
+P.vx=(inp.r-inp.l)*3.4;if(P.vx)P.f=P.vx>0?1:-1;P.x+=P.vx;
+for(const s of S)if(hit(P,s)){if(P.vx>0)P.x=s.x-P.w;else if(P.vx<0)P.x=s.x+s.w}
+P.x=Math.max(0,Math.min(L.W-P.w,P.x));
+if(inp.j&&P.g){P.vy=-12.6;sJump()}P.vy+=.62;P.y+=P.vy;P.g=0;
+for(const s of S)if(hit(P,s)){if(P.vy>0){P.y=s.y-P.h;P.g=1}else P.y=s.y+s.h;P.vy=0}
+if(P.y>450)die();
+for(const x of L.spk)if(hit({x:P.x+4,y:P.y+4,w:P.w-8,h:P.h-4},{x:x+4,y:G-16,w:20,h:16}))die();
+for(const s of stars)if(s.on&&Math.hypot(P.x+13-s.x,P.y+22-s.y)<26){s.on=0;stT++;lvS++;sc+=5;sStar();hud();pop()}
+if(key&&key.on&&Math.hypot(P.x+13-key.x,P.y+22-key.y)<28){key.on=0;hasKey=true;sDoor();toast('🗝️ Kunci diperoleh!');hud()}
+open=ready();
+const near=chs.find(h=>!h.done&&Math.abs(P.x+13-(h.x+20))<44);
+if(inp.i){inp.i=0;if(near)openQ(near);else if(Math.abs(P.x-L.door)<60&&!open)toast('Pintu terkunci. Selesaikan semua cabaran dahulu!')}
+if(open&&P.x+P.w>L.door&&P.x<L.door+44)done();
+if(!P.g||1)cam+=(Math.max(0,Math.min(L.W-800,P.x-330))-cam)*.12}
+function pop(){for(let i=0;i<5;i++){const s=document.createElement('div');s.className='st';s.textContent='⭐';const r=cv.getBoundingClientRect();s.style.left=(r.left+r.width/2+Math.random()*80-40)+'px';s.style.top=(r.top+r.height/2)+'px';s.style.animationDelay=i*.05+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),1500)}}
+/* ---- kuiz ---- */
+function openQ(h){paused=true;const[q,o,a,ex]=Q[h.q];$('qt').textContent=q;$('fb').textContent='';$('nx').style.display='none';const b=$('opts');b.innerHTML='';
+o.forEach((t,i)=>{const x=document.createElement('button');x.className='opt';x.textContent='ABCD'[i]+'. '+t;x.onclick=()=>{sClk();if(i!=a){x.classList.add('wrong');x.disabled=true;sBad();$('fb').innerHTML='❌ Belum tepat. '+ex+'<br>Cuba lagi! 💪';return}
+x.classList.add('right');b.querySelectorAll('button').forEach(y=>y.disabled=true);sOk();pop();sc+=20;h.done=1;$('fb').innerHTML='✅ Betul! +20 mata<br>'+ex;$('nx').style.display='inline-block'};b.appendChild(x)});
+$('nx').onclick=()=>{$('quiz').classList.remove('show');paused=false;hud();if(ready())toast('🚪 Pintu sudah terbuka!')};$('quiz').classList.add('show')}
+function done(){paused=true;sDoor();sc+=0;if(li<2){$('lt').textContent='Peringkat '+(li+1)+' Selesai!';$('li').textContent=L.bd[0];$('ld').innerHTML='Anda mendapat <b>'+L.bd[1]+'</b>!<br>Markah: '+sc;$('lvl').classList.add('show')}
+else{$('fs').textContent=sc;$('fst').textContent=stT;sWin();$('win').classList.add('show');wl()}}
+function wl(){const w=$('wc').getContext('2d');(function f(t){if(!$('win').classList.contains('show'))return;w.clearRect(0,0,300,110);chr(w,80,30+Math.sin(t/160)*10,0,1,0,1,0);chr(w,190,30+Math.cos(t/160)*10,1,-1,0,1,0);requestAnimationFrame(f)})(0)}
+/* ---- lukis ---- */
+const TH=[['#bfe6f7','#eaf9ee','#bfe8c6','#a5dcae'],['#c9d8f7','#f3ecff','#c7c9f0','#b4b8e6'],['#d8c8f2','#fdeef6','#cdbbea','#b8a2dd']];
+function draw(){const th=TH[L.th],g=c.createLinearGradient(0,0,0,G);g.addColorStop(0,th[0]);g.addColorStop(1,th[1]);c.fillStyle=g;c.fillRect(0,0,800,400);
+c.fillStyle='#fff';for(let i=0;i<6;i++){const x=((i*230-cam*.2+T*.15)%1000+1000)%1000-120;ell0(x,60+i%3*35,50,15);ell0(x+30,50+i%3*35,30,12)}
+c.fillStyle=th[2];c.beginPath();c.moveTo(0,400);for(let x=0;x<=800;x+=20)c.lineTo(x,230+Math.sin((x+cam*.3)/110)*35);c.lineTo(800,400);c.fill();
+if(L.th==2){c.fillStyle=th[3];for(let i=0;i<4;i++){const x=i*330-cam*.4%330;c.fillRect(x,150,90,200);for(let k=0;k<4;k++)c.fillRect(x+k*24,138,14,14);c.fillRect(x+35,110,20,40);c.beginPath();c.moveTo(x+30,110);c.lineTo(x+45,80);c.lineTo(x+60,110);c.fill()}}
+else{const x=560-cam*.3;c.fillStyle='#f5e8c8';c.fillRect(x,180,70,50);c.fillStyle='#d9a8e8';c.fillRect(x-6,168,16,62);c.fillRect(x+60,168,16,62);c.beginPath();c.moveTo(x-8,168);c.lineTo(x+2,145);c.lineTo(x+12,168);c.moveTo(x+58,168);c.lineTo(x+68,145);c.lineTo(x+78,168);c.fill();c.fillStyle='#b98652';c.fillRect(x+28,200,14,30)}
+c.fillStyle=th[3];c.beginPath();c.moveTo(0,400);for(let x=0;x<=800;x+=20)c.lineTo(x,290+Math.sin((x+cam*.6)/70+2)*18);c.lineTo(800,400);c.fill();
+c.save();c.translate(-cam,0);
+c.fillStyle='#8fd0ee';c.fillRect(cam,340,800,60);c.strokeStyle='#d8f2ff';c.lineWidth=3;c.beginPath();for(let x=cam-20;x<cam+820;x+=40){c.moveTo(x,352);c.quadraticCurveTo(x+10,346+Math.sin(T/15+x)*3,x+20,352)}c.stroke();
+if(!L.th)for(let x=150;x<L.W;x+=260){if(L.seg.some(s=>x>s[0]+20&&x<s[1]-20)){c.fillStyle='#b98a55';c.fillRect(x-4,G-40,8,40);c.fillStyle='#7fcf8f';ell0(x,G-52,22,24);c.fillStyle='#9be0a8';ell0(x-7,G-58,11,11)}}
+const gc=[['#9edf9e','#e8d3a0'],['#e6b77a','#c98d52'],['#d9c8f5','#b7a2dc']][L.th];
+for(const s of L.seg){c.fillStyle=gc[1];c.fillRect(s[0],G,s[1]-s[0],80);c.fillStyle=gc[0];c.fillRect(s[0],G,s[1]-s[0],12);c.fillStyle='#0001';c.fillRect(s[0],G+12,s[1]-s[0],4);if(L.th)for(let x=s[0];x<s[1];x+=40){c.fillStyle='#0002';c.fillRect(x,G+14,2,66)}}
+for(const r of L.rock){c.fillStyle='#b9c4cc';rr(r[0],G-r[1],36,r[1]);c.fillStyle='#d6dde2';rr(r[0]+4,G-r[1]+4,16,8)}
+for(const x of L.spk){c.fillStyle='#e07a8c';for(let k=0;k<2;k++){c.beginPath();c.moveTo(x+k*14,G);c.lineTo(x+7+k*14,G-18);c.lineTo(x+14+k*14,G);c.fill()}}
+const d=L.door;c.fillStyle=open?'#ffe58a':'#b3b8c8';rr(d,G-80,44,80);c.fillStyle=open?'#fff6c9':'#8c92a6';c.beginPath();c.arc(d+22,G-62,22,Math.PI,0);c.fill();c.fillRect(d,G-62,44,62);c.fillStyle=open?'#f5a623':'#555';ell0(d+22,G-30,5,5);if(!open){c.fillStyle='#ddd';c.fillRect(d+16,G-50,12,12)}else{c.fillStyle='#fff8';ell0(d+22,G-40,30+Math.sin(T/10)*4,40)}
+for(const h of chs){c.fillStyle=h.done?'#d8b06a':'#e59a3b';rr(h.x,G-26,40,26);c.fillStyle=h.done?'#f0d28a':'#f5b85a';rr(h.x-2,G-36+(h.done?-6:0),44,14);c.fillStyle='#fff';c.font='bold 16px sans-serif';c.textAlign='center';c.fillText(h.done?'✓':'?',h.x+20,G-9);
+if(!h.done&&Math.abs(P.x+13-(h.x+20))<44){c.fillStyle='#fff';rr(h.x-24,G-78,88,26);c.fillStyle='#333';c.font='bold 12px sans-serif';c.fillText('📦 INTERAKSI',h.x+20,G-60)}}
+for(const s of stars)if(s.on){c.save();c.translate(s.x,s.y+Math.sin(T/12+s.x)*4);c.scale(Math.cos(T/15),1);c.fillStyle='#ffd84a';c.strokeStyle='#e0a800';c.lineWidth=2;c.beginPath();for(let i=0;i<10;i++){const r=i%2?7:15,a=i*Math.PI/5-Math.PI/2;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill();c.stroke();c.restore()}
+if(key&&key.on){c.font='28px sans-serif';c.textAlign='center';c.fillText('🗝️',key.x,key.y+Math.sin(T/10)*5)}
+chr(c,P.x-1,P.y,who,P.f,T,!P.g,P.vx!=0);c.restore()}
+function ell0(x,y,rx,ry){c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fill()}
+function rr(x,y,w,h){c.beginPath();c.roundRect(x,y,w,h,6);c.fill()}
+(function loop(){if(L){upd();draw()}requestAnimationFrame(loop)})();
+/* ---- kawalan ---- */
+const K={ArrowLeft:'l',a:'l',ArrowRight:'r',d:'r',ArrowUp:'j',w:'j',' ':'j',e:'i',Enter:'i'};
+addEventListener('keydown',e=>{const k=K[e.key];if(k){inp[k]=1;if(e.key.startsWith('Arrow')||e.key==' ')e.preventDefault()}});
+addEventListener('keyup',e=>{const k=K[e.key];if(k&&k!='i')inp[k]=0});
+[['bL','l'],['bR','r'],['bJ','j'],['bI','i']].forEach(([id,k])=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();inp[k]=1;b.classList.add('on');ac()});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{if(k!='i')inp[k]=0;b.classList.remove('on')}))});
+$('go').onclick=()=>{ac();sClk();$('menu').classList.remove('show');sc=0;stT=0;run=true;load(0)};
+$('ln').onclick=()=>{sClk();$('lvl').classList.remove('show');load(li+1)};
+$('again').onclick=()=>{sClk();$('win').classList.remove('show');sc=0;stT=0;load(0)};
+$('back').onclick=()=>{sClk();$('win').classList.remove('show');$('menu').classList.add('show');run=false;paused=true};
+$('bS').onclick=e=>{sfx=!sfx;e.target.textContent=sfx?'🔊':'🔇';e.target.classList.toggle('off',!sfx)};
+$('bM').onclick=e=>{mus=!mus;e.target.classList.toggle('off',!mus)};
+</script></body></html>
